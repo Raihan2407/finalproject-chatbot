@@ -1,0 +1,29 @@
+{
+  "name": "log1n-customer-service-chatbot",
+  "version": "1.0.0",
+  "description": "LOG1N Assistant — Customer Service Chatbot berbasis Gemini AI untuk LOG1N Digital Agency (Website Development, Branding & Design, IoT)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "chatbot",
+    "customer-service",
+    "gemini",
+    "ai",
+    "nodejs",
+    "express",
+    "digital-agency",
+    "log1n"
+  ],
+  "author": "Raihan Darma Putra",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.0.0",
+    "express": "^5.1.0"
+  }
+}

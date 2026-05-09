@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOG1N Assistant — Customer Service</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- LOGO -->
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-box">
+            <span class="logo-text">LOG<span class="logo-1">1</span>N</span>
+            <span class="logo-dot">Tech</span>
+          </div>
+        </div>
+        <p class="logo-slogan">Your Digital Access Point</p>
+      </div>
+
+      <!-- LAYANAN -->
+      <div class="sidebar-section">
+        <p class="section-label">LAYANAN KAMI</p>
+        <div class="service-list">
+          <div class="service-item">
+            <span class="service-icon">🌐</span>
+            <div>
+              <p class="service-name">Website Development</p>
+              <p class="service-desc">Company profile, e-commerce, web app</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">🎨</span>
+            <div>
+              <p class="service-name">Branding & Design</p>
+              <p class="service-desc">Logo, brand identity, UI/UX design</p>
+            </div>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">📡</span>
+            <div>
+              <p class="service-name">IoT Solutions</p>
+              <p class="service-desc">Smart system, monitoring, automation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERTANYAAN CEPAT -->
+      <div class="sidebar-section">
+        <p class="section-label">PERTANYAAN UMUM</p>
+        <div class="quick-list">
+          <button class="quick-btn" onclick="setPrompt('Apa saja layanan yang tersedia di LOG1N.Tech?')">📋 Layanan LOG1N.Tech</button>
+          <button class="quick-btn" onclick="setPrompt('Berapa estimasi harga untuk pembuatan website company profile?')">💰 Estimasi Harga Website</button>
+          <button class="quick-btn" onclick="setPrompt('Saya ingin membuat logo dan identitas brand untuk bisnis saya')">🎨 Pembuatan Branding</button>
+          <button class="quick-btn" onclick="setPrompt('Apa itu IoT dan bagaimana LOG1N.Tech bisa membantu bisnis saya?')">📡 Solusi IoT</button>
+          <button class="quick-btn" onclick="setPrompt('Bagaimana cara konsultasi dengan tim LOG1N.Tech?')">📞 Cara Konsultasi</button>
+          <button class="quick-btn" onclick="setPrompt('Di mana lokasi LOG1N.Tech dan bagaimana cara menghubungi?')">📍 Lokasi & Kontak</button>
+        </div>
+      </div>
+
+      <!-- KONFIGURASI MODEL -->
+      <div class="sidebar-section">
+        <p class="section-label">KONFIGURASI MODEL</p>
+        <div class="config-list">
+          <div class="config-item">
+            <span class="config-key">Model</span>
+            <span class="config-val">gemini-2.5-flash</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Temperature</span>
+            <span class="config-val">0.5</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Top-P</span>
+            <span class="config-val">0.90</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Top-K</span>
+            <span class="config-val">40</span>
+          </div>
+          <div class="config-item">
+            <span class="config-key">Mode</span>
+            <span class="config-val">Multi-turn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KONTAK -->
+      <div class="sidebar-section">
+        <p class="section-label">KONTAK</p>
+        <div class="contact-list">
+          <a class="contact-item" href="https://wa.me/6282379920380" target="_blank">
+            <span>💬</span><span>082379920380</span>
+          </a>
+          <a class="contact-item" href="https://www.instagram.com/log1n.tech" target="_blank">
+            <span>📸</span><span>@log1n.tech</span>
+          </a>
+          <a class="contact-item" href="https://log1n-tech.vercel.app/" target="_blank">
+            <span>🌐</span><span>log1n-tech.vercel.app</span>
+          </a>
+          <a class="contact-item" href="mailto:log1ncreativetech@gmail.com">
+            <span>📧</span><span>log1ncreativetech@gmail.com</span>
+          </a>
+          <div class="contact-item">
+            <span>📍</span><span>Kemanggisan, Jakarta Barat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="sidebar-footer">
+        <div class="author-card">
+          <div class="author-avatar">RD</div>
+          <div>
+            <p class="author-name">Raihan Darma Putra</p>
+            <p class="author-role">Developer — Hacktiv8</p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CHAT -->
+    <main class="chat-area">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <div class="agent-avatar">CS</div>
+          <div>
+            <p class="agent-name">LOG1N Assistant</p>
+            <p class="agent-status">
+              <span class="status-dot"></span> Online — Siap membantu Anda
+            </p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="msg-counter" id="msg-count">0 pesan</span>
+          <button class="btn-reset" onclick="resetChat()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <!-- CHAT BOX -->
+      <div class="chat-box" id="chat-box"></div>
+
+      <!-- TYPING INDICATOR -->
+      <div class="typing-wrap" id="typing-indicator">
+        <div class="typing-avatar">CS</div>
+        <div class="typing-bubble">
+          <span class="typing-label">LOG1N Assistant sedang mengetik</span>
+          <div class="typing-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INPUT -->
+      <div class="input-section">
+        <form id="chat-form" class="input-form">
+          <textarea
+            id="user-input"
+            placeholder="Ketik pesan Anda... (contoh: Saya ingin membuat website untuk bisnis saya)"
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" id="send-btn">➤</button>
+        </form>
+        <p class="input-hint">Enter untuk mengirim &nbsp;·&nbsp; Shift+Enter untuk baris baru &nbsp;·&nbsp; Powered by Google Gemini 2.5 Flash</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
